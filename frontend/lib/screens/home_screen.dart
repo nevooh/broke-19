@@ -5,6 +5,7 @@ import 'donate_screen.dart';
 import 'dashboard_screen.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 import 'dart:convert';
+import '../config.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -62,7 +63,7 @@ void dispose() {
 }
 void connectWebSocket() {
   try {
-    _channel = WebSocketChannel.connect(Uri.parse('ws://localhost:3000'));
+    _channel = WebSocketChannel.connect(Uri.parse(AppConfig.wsUrl));
     _channel!.stream.listen((message) {
       final data = jsonDecode(message);
       if (data['type'] == 'donation') {

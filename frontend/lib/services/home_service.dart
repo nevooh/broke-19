@@ -1,8 +1,9 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import '../config.dart';
 
 class HomeService {
-  static const String baseUrl = 'http://localhost:3000';
+ static const String baseUrl = AppConfig.apiUrl;
 
   static Future<Map<String, dynamic>> getDashboard() async {
     try {

@@ -1,10 +1,11 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:web_socket_channel/web_socket_channel.dart';
+import '../config.dart';
 
 class DashboardService {
-  static const String baseUrl = 'http://localhost:3000';
-  static const String wsUrl = 'ws://localhost:3000';
+  static const String baseUrl = AppConfig.apiUrl;
+  static const String wsUrl = AppConfig.wsUrl;
 
   static Future<Map<String, dynamic>> getDashboard() async {
     try {

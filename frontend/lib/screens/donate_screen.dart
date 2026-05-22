@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 import '../services/donate_service.dart';
 import 'card_screen.dart';
+import '../config.dart';
 
 class DonateScreen extends StatefulWidget {
   final String language;
@@ -68,7 +69,7 @@ class _DonateScreenState extends State<DonateScreen> {
 
   void listenForPayment(String invoiceId, Map<String, dynamic> donor) {
     try {
-      _channel = WebSocketChannel.connect(Uri.parse('ws://localhost:3000'));
+      _channel = WebSocketChannel.connect(Uri.parse(AppConfig.wsUrl));
       _channel!.stream.listen((message) {
         final data = jsonDecode(message);
         if (data['type'] == 'donation' && data['invoice_id'] == invoiceId) {
